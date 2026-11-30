@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.12
+
+- chore(deps): bump github.com/KimMachineGun/automemlimit
+- chore(deps): bump github.com/rabbitmq/amqp091-go from 1.16.0 to 1.17.0
+- chore(deps): bump the steadybit group with 2 updates
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#72)
+- ci: restart test environments without the deployer token (#75)
+- ci: stop passing unused secrets to the shared workflow (#74)
+
 ## v1.1.11
 
 - chore(deps): bump the steadybit group with 2 updates
