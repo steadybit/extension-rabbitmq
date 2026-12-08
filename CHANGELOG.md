@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.13
+
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: stop passing the unused token to ghcr-cleanup (#79)
+- ci: run the two e2e suites in parallel jobs, outside the audit (#80)
+
 ## v1.1.12
 
 - chore(deps): bump github.com/KimMachineGun/automemlimit
