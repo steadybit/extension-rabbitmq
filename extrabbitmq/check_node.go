@@ -197,7 +197,7 @@ func (a *CheckNodesAction) Prepare(ctx context.Context, state *CheckNodesState, 
 	for _, name := range state.NodeNames {
 		n, err := client.GetNode(name)
 		if err != nil {
-			return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to get node %s from RabbitMQ.", name), err))
+			return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to get node %s from RabbitMQ", name), err))
 		}
 		state.BaselineRunning[n.Name] = n.IsRunning
 		state.BaselineAlarms[n.Name] = n.MemAlarm || n.DiskFreeAlarm
@@ -300,7 +300,7 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 			}
 			if completed && checkErr == nil && len(changeKeys) == 0 {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v'.", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v'", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
@@ -312,7 +312,7 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 			}
 			if completed && !state.StateCheckOnce {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v' at least once.", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v' at least once", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}

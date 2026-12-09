@@ -196,12 +196,12 @@ func QueueBacklogCheckStatus(ctx context.Context, state *QueueBacklogCheckState)
 	}
 	c, err := clients.CreateMgmtClientFromURL(managementEndpoint)
 	if err != nil {
-		return nil, new(extension_kit.ToError("no initialized client for target endpoint", errors.New("client not found")))
+		return nil, new(extension_kit.ToError("No initialized client for target endpoint", errors.New("client not found")))
 	}
 
 	qi, err := c.GetQueue(state.Vhost, state.Queue)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("failed to retrieve queue %s in vhost %s: %v", state.Queue, state.Vhost, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve queue %s in vhost %s", state.Queue, state.Vhost), err))
 	}
 
 	// RabbitMQ reports:
@@ -220,13 +220,13 @@ func QueueBacklogCheckStatus(ctx context.Context, state *QueueBacklogCheckState)
 	if state.FailEarly && state.StateCheckFailed {
 		// Fail as soon as the backlog exceeds the threshold.
 		checkError = new(action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d.", state.AcceptableBacklog),
+			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d", state.AcceptableBacklog),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})
 		completed = true
 	} else if completed && state.StateCheckFailed {
 		checkError = new(action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d at least once.", state.AcceptableBacklog),
+			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d at least once", state.AcceptableBacklog),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})
 	}
