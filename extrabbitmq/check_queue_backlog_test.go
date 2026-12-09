@@ -24,7 +24,7 @@ func TestQueueBacklogCheck_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	// Then
-	assert.Equal(t, "Check Queue Backlog", desc.Label)
+	assert.Equal(t, "Check queue backlog", desc.Label)
 	assert.Equal(t, "Monitor the total message count (backlog) in a RabbitMQ queue and fail the experiment if it exceeds a threshold. For node-level monitoring (downtime, alarms), use Check Nodes instead.", desc.Description)
 	assert.Equal(t, rabbitQueueTargetId+".check-backlog", desc.Id)
 	require.NotNil(t, desc.Status)

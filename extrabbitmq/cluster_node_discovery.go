@@ -48,8 +48,8 @@ func (r *rabbitNodeDiscovery) Describe() discovery_kit_api.DiscoveryDescription 
 func (r *rabbitNodeDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       nodeTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ Node", Other: "RabbitMQ Nodes"},
-		Category: new("rabbitmq"),
+		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ node", Other: "RabbitMQ nodes"},
+		Category: new("RabbitMQ"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(rabbitMQIcon),
 		Table: discovery_kit_api.Table{

@@ -28,7 +28,7 @@ func NewPublishExchangePeriodically() action_kit_sdk.Action[PublishMessageAttack
 func (a *publishExchangePeriodicallyAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_rabbitmq.exchange.publish-periodically",
-		Label:       "Publish to Exchange (Messages / s)",
+		Label:       "Publish to exchange (messages / s)",
 		Description: "Publish messages to an exchange at a constant rate (messages per second) for the attack duration. Delivery is determined by the exchange type and its bindings; unroutable messages count as failures. For publishing a fixed total number of messages, use Publish to Exchange (# of Messages) instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        extutil.Ptr(rabbitMQIcon),
@@ -36,7 +36,7 @@ func (a *publishExchangePeriodicallyAction) Describe() action_kit_api.ActionDesc
 			TargetType: exchangeTargetId,
 			SelectionTemplates: extutil.Ptr([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "exchange name",
+					Label:       "Exchange name",
 					Description: extutil.Ptr("Find exchange by name"),
 					Query:       "rabbitmq.exchange.name=\"\"",
 				},

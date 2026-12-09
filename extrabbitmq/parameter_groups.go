@@ -6,9 +6,9 @@ package extrabbitmq
 import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
 const (
-	groupMessageContent    = "Message Content"
+	groupMessageContent    = "Message content"
 	groupRouting           = "Routing"
-	groupPublisherBehavior = "Publisher Behavior"
+	groupPublisherBehavior = "Publisher behavior"
 )
 
 var (

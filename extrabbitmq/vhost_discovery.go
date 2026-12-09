@@ -48,8 +48,8 @@ func (r *rabbitVhostDiscovery) Describe() discovery_kit_api.DiscoveryDescription
 func (r *rabbitVhostDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       vhostTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ Vhost", Other: "RabbitMQ Vhosts"},
-		Category: new("rabbitmq"),
+		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ vhost", Other: "RabbitMQ vhosts"},
+		Category: new("RabbitMQ"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(rabbitMQIcon),
 		Table: discovery_kit_api.Table{
