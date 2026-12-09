@@ -98,7 +98,7 @@ func (a *AlterQueueMaxLengthAttack) Describe() action_kit_api.ActionDescription 
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
 					Label:       "Queue name",
-					Description: new("Select queue by name."),
+					Description: new("Select queue by name"),
 					Query:       "rabbitmq.queue.name=\"\"",
 				},
 			}),
