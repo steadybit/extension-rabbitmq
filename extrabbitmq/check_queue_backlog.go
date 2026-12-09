@@ -54,8 +54,8 @@ func (a *QueueBacklogCheckAction) NewEmptyState() QueueBacklogCheckState {
 func (a *QueueBacklogCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-backlog", rabbitQueueTargetId),
-		Label:       "Check Queue Backlog",
-		Description: "Monitor the total message count (backlog) in a RabbitMQ queue and fail the experiment if it exceeds a threshold. For node-level monitoring (downtime, alarms), use Check Nodes instead.",
+		Label:       "Check queue backlog",
+		Description: "Monitor the total message count (backlog) in a RabbitMQ queue and fail the experiment if it exceeds a threshold. For node-level monitoring (downtime, alarms), use Check nodes instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -63,7 +63,7 @@ func (a *QueueBacklogCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "queue name",
+					Label:       "Queue name",
 					Description: new("Find queue by name"),
 					Query:       "rabbitmq.queue.name=\"\"",
 				},
@@ -102,7 +102,7 @@ func (a *QueueBacklogCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Queue Backlog",
+				Title: "Queue backlog",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "rabbitmq_queue_backlog",
 					From:       "id",
@@ -112,14 +112,14 @@ func (a *QueueBacklogCheckAction) Describe() action_kit_api.ActionDescription {
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
 						{
-							Title: "Under Threshold",
+							Title: "Under threshold",
 							Color: "success",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherFallback{
 								Type: action_kit_api.ComSteadybitWidgetLineChartGroupMatcherFallback,
 							},
 						},
 						{
-							Title: "Threshold Violated",
+							Title: "Threshold violated",
 							Color: "warn",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherKeyEqualsValue{
 								Type:  action_kit_api.ComSteadybitWidgetLineChartGroupMatcherKeyEqualsValue,
@@ -196,12 +196,12 @@ func QueueBacklogCheckStatus(ctx context.Context, state *QueueBacklogCheckState)
 	}
 	c, err := clients.CreateMgmtClientFromURL(managementEndpoint)
 	if err != nil {
-		return nil, new(extension_kit.ToError("no initialized client for target endpoint", errors.New("client not found")))
+		return nil, new(extension_kit.ToError("No initialized client for target endpoint", errors.New("client not found")))
 	}
 
 	qi, err := c.GetQueue(state.Vhost, state.Queue)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("failed to retrieve queue %s in vhost %s: %v", state.Queue, state.Vhost, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve queue %s in vhost %s", state.Queue, state.Vhost), err))
 	}
 
 	// RabbitMQ reports:
@@ -220,13 +220,13 @@ func QueueBacklogCheckStatus(ctx context.Context, state *QueueBacklogCheckState)
 	if state.FailEarly && state.StateCheckFailed {
 		// Fail as soon as the backlog exceeds the threshold.
 		checkError = new(action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d.", state.AcceptableBacklog),
+			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d", state.AcceptableBacklog),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})
 		completed = true
 	} else if completed && state.StateCheckFailed {
 		checkError = new(action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d at least once.", state.AcceptableBacklog),
+			Title:  fmt.Sprintf("Queue backlog exceeded threshold %d at least once", state.AcceptableBacklog),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})
 	}

@@ -28,15 +28,15 @@ func NewPublishExchangeFixedAmount() action_kit_sdk.Action[PublishMessageAttackS
 func (a *publishExchangeFixedAmountAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_rabbitmq.exchange.publish-fixed-amount",
-		Label:       "Publish to Exchange (# of Messages)",
-		Description: "Publish a fixed total number of messages to an exchange, distributed evenly across the duration. Delivery is determined by the exchange type and its bindings; unroutable messages count as failures. For rate-based publishing, use Publish to Exchange (Messages / s) instead.",
+		Label:       "Publish to exchange (# of messages)",
+		Description: "Publish a fixed total number of messages to an exchange, distributed evenly across the duration. Delivery is determined by the exchange type and its bindings; unroutable messages count as failures. For rate-based publishing, use Publish to exchange (messages / s) instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        extutil.Ptr(rabbitMQIcon),
 		TargetSelection: extutil.Ptr(action_kit_api.TargetSelection{
 			TargetType: exchangeTargetId,
 			SelectionTemplates: extutil.Ptr([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "exchange name",
+					Label:       "Exchange name",
 					Description: extutil.Ptr("Find exchange by name"),
 					Query:       "rabbitmq.exchange.name=\"\"",
 				},
@@ -53,7 +53,7 @@ func (a *publishExchangeFixedAmountAction) Describe() action_kit_api.ActionDescr
 			routingKeyExchange,
 			{
 				Name:         "numberOfMessages",
-				Label:        "Number of Messages",
+				Label:        "Number of messages",
 				Description:  extutil.Ptr("Total number of messages to publish across the entire duration. The publishing rate is this value divided by the duration."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				Required:     extutil.Ptr(true),

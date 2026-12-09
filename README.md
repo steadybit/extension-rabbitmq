@@ -144,7 +144,7 @@ information.
 
 ---
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 

@@ -85,7 +85,7 @@ func highestPriorityForQueue(c *rabbithole.Client, vhost, queue string) (int, er
 func (a *AlterQueueMaxLengthAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.alter-max-length", queueTargetId),
-		Label:       "Alter Queue Max Length",
+		Label:       "Alter queue max length",
 		Description: "Limit the maximum number of messages a queue can hold by creating a temporary RabbitMQ policy. The policy is removed when the attack ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon),
@@ -97,7 +97,7 @@ func (a *AlterQueueMaxLengthAttack) Describe() action_kit_api.ActionDescription 
 			TargetType: queueTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "queue name",
+					Label:       "Queue name",
 					Description: new("Select queue by name"),
 					Query:       "rabbitmq.queue.name=\"\"",
 				},
@@ -108,7 +108,7 @@ func (a *AlterQueueMaxLengthAttack) Describe() action_kit_api.ActionDescription 
 			durationAlter,
 			{
 				Name:         "maxLength",
-				Label:        "Max Length",
+				Label:        "Max length",
 				Description:  new("Maximum number of messages the queue will hold. Messages beyond this limit are dropped or dead-lettered. Set 0 for unlimited."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("1000"),

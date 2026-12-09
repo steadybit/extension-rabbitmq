@@ -70,8 +70,8 @@ func (a *CheckNodesAction) NewEmptyState() CheckNodesState { return CheckNodesSt
 func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", rabbitNodeTargetId),
-		Label:       "Check Nodes",
-		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use Check Queue Backlog instead.",
+		Label:       "Check nodes",
+		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use Check queue backlog instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon), // reuse your icon
 		Technology:  new("RabbitMQ"),
@@ -82,7 +82,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			TargetType: rabbitNodeTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by node name",
+					Label:       "By node name",
 					Description: new("Find nodes by name"),
 					Query:       `rabbitmq.node.name=""`,
 				},
@@ -99,7 +99,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "expectedChanges",
-				Label:       "Expected Changes",
+				Label:       "Expected changes",
 				Description: new("Which node-level changes to watch for. If left empty, any node change triggers the check."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
@@ -109,7 +109,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "changeCheckMode",
-				Label:        "Change Check Mode",
+				Label:        "Change check mode",
 				Description:  new("How expected changes are evaluated. 'All the time': every poll must detect it. 'At least once': observed once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
@@ -131,7 +131,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "RabbitMQ Node Changes",
+				Title: "RabbitMQ node changes",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.id",
 				},
@@ -197,7 +197,7 @@ func (a *CheckNodesAction) Prepare(ctx context.Context, state *CheckNodesState, 
 	for _, name := range state.NodeNames {
 		n, err := client.GetNode(name)
 		if err != nil {
-			return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to get node %s from RabbitMQ.", name), err))
+			return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to get node %s from RabbitMQ", name), err))
 		}
 		state.BaselineRunning[n.Name] = n.IsRunning
 		state.BaselineAlarms[n.Name] = n.MemAlarm || n.DiskFreeAlarm
@@ -300,7 +300,7 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 			}
 			if completed && checkErr == nil && len(changeKeys) == 0 {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v'.", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v'", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
@@ -312,7 +312,7 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 			}
 			if completed && !state.StateCheckOnce {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v' at least once.", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v' at least once", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}

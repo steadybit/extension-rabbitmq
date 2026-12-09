@@ -57,9 +57,9 @@ func Test_Exchange_DiscoveryDescribe(t *testing.T) {
 func Test_Exchange_DescribeTarget(t *testing.T) {
 	td := (&rabbitExchangeDiscovery{}).DescribeTarget()
 	require.Equal(t, exchangeTargetId, td.Id)
-	require.Equal(t, "RabbitMQ Exchange", td.Label.One)
-	require.Equal(t, "RabbitMQ Exchanges", td.Label.Other)
-	require.Equal(t, "rabbitmq", *td.Category)
+	require.Equal(t, "RabbitMQ exchange", td.Label.One)
+	require.Equal(t, "RabbitMQ exchanges", td.Label.Other)
+	require.Equal(t, "RabbitMQ", *td.Category)
 	require.NotEmpty(t, td.Table.Columns)
 }
 

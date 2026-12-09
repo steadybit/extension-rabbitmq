@@ -33,7 +33,7 @@ var (
 	}
 	routingKey = action_kit_api.ActionParameter{
 		Name:         "routingKey",
-		Label:        "Routing Key",
+		Label:        "Routing key",
 		Description:  new("Optional routing key used for message delivery; defaults to the queue name if empty."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		Required:     new(false),
@@ -43,7 +43,7 @@ var (
 	// there is no queue to fall back to, an empty routing key is published as-is.
 	routingKeyExchange = action_kit_api.ActionParameter{
 		Name:         "routingKey",
-		Label:        "Routing Key",
+		Label:        "Routing key",
 		Description:  new("Routing key used for message delivery, published as-is. Fanout exchanges ignore it; on direct and topic exchanges an empty or non-matching key makes messages unroutable, which counts as failure."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		Required:     new(false),
@@ -59,7 +59,7 @@ var (
 	}
 	headers = action_kit_api.ActionParameter{
 		Name:        "headers",
-		Label:       "Message Headers",
+		Label:       "Message headers",
 		Required:    new(false),
 		Description: new("Message headers to include in AMQP properties."),
 		Type:        action_kit_api.ActionParameterTypeKeyValue,
@@ -92,7 +92,7 @@ var (
 	}
 	successRate = action_kit_api.ActionParameter{
 		Name:         "successRate",
-		Label:        "Required Success Rate",
+		Label:        "Required success rate",
 		Description:  new("Minimum percentage of messages that must be published without errors. If the success rate drops below this, the experiment fails."),
 		Type:         action_kit_api.ActionParameterTypePercentage,
 		DefaultValue: new("100"),

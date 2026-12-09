@@ -19,8 +19,8 @@ func TestPublishRabbitPeriodicallyAction_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, "com.steadybit.extension_rabbitmq.queue.publish-periodically", desc.Id)
-	assert.Equal(t, "Publish (Messages / s)", desc.Label)
-	assert.Equal(t, "Publish messages to a queue at a constant rate (messages per second) for the attack duration. For publishing a fixed total number of messages, use Publish (# of Messages) instead.", desc.Description)
+	assert.Equal(t, "Publish (messages / s)", desc.Label)
+	assert.Equal(t, "Publish messages to a queue at a constant rate (messages per second) for the attack duration. For publishing a fixed total number of messages, use Publish (# of messages) instead.", desc.Description)
 	assert.NotNil(t, desc.TargetSelection)
 	assert.Equal(t, "RabbitMQ", *desc.Technology)
 	assert.Equal(t, "RabbitMQ", *desc.Category)

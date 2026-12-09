@@ -51,8 +51,8 @@ func (r *rabbitExchangeDiscovery) Describe() discovery_kit_api.DiscoveryDescript
 func (r *rabbitExchangeDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       exchangeTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ Exchange", Other: "RabbitMQ Exchanges"},
-		Category: extutil.Ptr("rabbitmq"),
+		Label:    discovery_kit_api.PluralLabel{One: "RabbitMQ exchange", Other: "RabbitMQ exchanges"},
+		Category: extutil.Ptr("RabbitMQ"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     extutil.Ptr(rabbitMQIcon),
 		Table: discovery_kit_api.Table{

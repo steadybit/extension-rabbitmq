@@ -18,7 +18,7 @@ import (
 func TestPublishExchangeFixedAmountAction_Describe(t *testing.T) {
 	desc := (&publishExchangeFixedAmountAction{}).Describe()
 	assert.Equal(t, "com.steadybit.extension_rabbitmq.exchange.publish-fixed-amount", desc.Id)
-	assert.Equal(t, "Publish to Exchange (# of Messages)", desc.Label)
+	assert.Equal(t, "Publish to exchange (# of messages)", desc.Label)
 	require.NotNil(t, desc.TargetSelection)
 	assert.Equal(t, exchangeTargetId, desc.TargetSelection.TargetType)
 	for _, p := range desc.Parameters {
@@ -29,7 +29,7 @@ func TestPublishExchangeFixedAmountAction_Describe(t *testing.T) {
 func TestPublishExchangePeriodicallyAction_Describe(t *testing.T) {
 	desc := (&publishExchangePeriodicallyAction{}).Describe()
 	assert.Equal(t, "com.steadybit.extension_rabbitmq.exchange.publish-periodically", desc.Id)
-	assert.Equal(t, "Publish to Exchange (Messages / s)", desc.Label)
+	assert.Equal(t, "Publish to exchange (messages / s)", desc.Label)
 	require.NotNil(t, desc.TargetSelection)
 	assert.Equal(t, exchangeTargetId, desc.TargetSelection.TargetType)
 	for _, p := range desc.Parameters {
