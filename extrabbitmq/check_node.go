@@ -71,7 +71,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", rabbitNodeTargetId),
 		Label:       "Check nodes",
-		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use Check Queue Backlog instead.",
+		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use Check queue backlog instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon), // reuse your icon
 		Technology:  new("RabbitMQ"),
