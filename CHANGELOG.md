@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the publish actions are named "Publish messages per second", "Publish total messages" and their "… to exchange" variants, so the rate and the total are easier to tell apart
 - fix: check and publish action descriptions name the related actions by their labels in double quotes
 - fix: the deprecation message and the queue limit error name the "Publish to exchange" actions by their exact labels
 - fix: texts quote values and labels with double quotes instead of single quotes

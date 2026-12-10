@@ -20,8 +20,8 @@ func TestPublishRabbitFixedAmountAction_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, "com.steadybit.extension_rabbitmq.queue.publish-fixed-amount", desc.Id)
-	assert.Equal(t, "Publish (# of messages)", desc.Label)
-	assert.Equal(t, "Publish a fixed total number of messages to a queue, distributed evenly across the duration. For rate-based publishing (messages/second), use \"Publish (messages / s)\" instead.", desc.Description)
+	assert.Equal(t, "Publish total messages", desc.Label)
+	assert.Equal(t, "Publish a fixed total number of messages to a queue, distributed evenly across the duration. For rate-based publishing (messages/second), use \"Publish messages per second\" instead.", desc.Description)
 	assert.NotNil(t, desc.TargetSelection)
 	assert.Equal(t, "RabbitMQ", *desc.Technology)
 	assert.Equal(t, "RabbitMQ", *desc.Category)
@@ -39,7 +39,7 @@ func TestQueuePublishActions_ExchangeParameterDeprecated(t *testing.T) {
 		require.NotNil(t, p.Deprecated, "%s: exchange must be marked deprecated", desc.Id)
 		assert.True(t, *p.Deprecated, "%s: exchange must be marked deprecated", desc.Id)
 		require.NotNil(t, p.DeprecationMessage, "%s: exchange must carry a deprecation message", desc.Id)
-		assert.Contains(t, *p.DeprecationMessage, "Publish to exchange (# of messages)")
+		assert.Contains(t, *p.DeprecationMessage, "Publish total messages to exchange")
 	}
 }
 

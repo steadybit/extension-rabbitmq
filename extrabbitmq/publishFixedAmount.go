@@ -27,8 +27,8 @@ func NewPublishRabbitFixedAmount() action_kit_sdk.Action[PublishMessageAttackSta
 func (a *publishRabbitFixedAmountAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_rabbitmq.queue.publish-fixed-amount",
-		Label:       "Publish (# of messages)",
-		Description: "Publish a fixed total number of messages to a queue, distributed evenly across the duration. For rate-based publishing (messages/second), use \"Publish (messages / s)\" instead.",
+		Label:       "Publish total messages",
+		Description: "Publish a fixed total number of messages to a queue, distributed evenly across the duration. For rate-based publishing (messages/second), use \"Publish messages per second\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
