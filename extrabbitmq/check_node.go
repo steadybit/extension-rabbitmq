@@ -82,7 +82,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			TargetType: rabbitNodeTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By node name",
+					Label:       "Node name",
 					Description: new("Find nodes by name"),
 					Query:       `rabbitmq.node.name=""`,
 				},
