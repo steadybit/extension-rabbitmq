@@ -138,7 +138,7 @@ helm upgrade steadybit-extension-rabbitmq \
 
 ## Register the extension
 
-Make sure to register the extension on the Steadybit platform. Please refer to
+Make sure to register the extension on the Steadybit platform. See
 the [documentation](https://docs.steadybit.com/integrate-with-steadybit/extensions/extension-installation) for more
 information.
 
