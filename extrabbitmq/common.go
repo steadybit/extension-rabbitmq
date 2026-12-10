@@ -29,7 +29,7 @@ var (
 		Required:           new(false),
 		DefaultValue:       new(""),
 		Deprecated:         new(true),
-		DeprecationMessage: new("To publish via an exchange, use the \"Publish to Exchange\" actions instead. If you don't need an exchange, recreate this step."),
+		DeprecationMessage: new("To publish via an exchange, use \"Publish to exchange (# of messages)\" or \"Publish to exchange (messages / s)\" instead. If you don't need an exchange, recreate this step."),
 	}
 	routingKey = action_kit_api.ActionParameter{
 		Name:         "routingKey",

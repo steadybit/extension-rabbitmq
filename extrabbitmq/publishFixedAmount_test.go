@@ -39,7 +39,7 @@ func TestQueuePublishActions_ExchangeParameterDeprecated(t *testing.T) {
 		require.NotNil(t, p.Deprecated, "%s: exchange must be marked deprecated", desc.Id)
 		assert.True(t, *p.Deprecated, "%s: exchange must be marked deprecated", desc.Id)
 		require.NotNil(t, p.DeprecationMessage, "%s: exchange must carry a deprecation message", desc.Id)
-		assert.Contains(t, *p.DeprecationMessage, "Publish to Exchange")
+		assert.Contains(t, *p.DeprecationMessage, "Publish to exchange (# of messages)")
 	}
 }
 
