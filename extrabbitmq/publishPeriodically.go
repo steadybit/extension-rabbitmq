@@ -29,8 +29,8 @@ func NewPublishRabbitPeriodically() action_kit_sdk.Action[PublishMessageAttackSt
 func (a *publishRabbitPeriodicallyAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_rabbitmq.queue.publish-periodically",
-		Label:       "Publish (messages / s)",
-		Description: "Publish messages to a queue at a constant rate (messages per second) for the attack duration. For publishing a fixed total number of messages, use Publish (# of messages) instead.",
+		Label:       "Publish messages per second",
+		Description: "Publish messages to a queue at a constant rate (messages per second) for the attack duration. For publishing a fixed total number of messages, use \"Publish total messages\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{

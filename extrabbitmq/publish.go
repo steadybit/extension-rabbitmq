@@ -125,7 +125,7 @@ func guardExchangeTargetCount(request action_kit_api.PrepareActionRequestBody, e
 	entry.targets[request.ExecutionId] = struct{}{}
 	entry.lastSeen = now
 	if len(entry.targets) > maxQueueTargetsWithExchange {
-		return fmt.Errorf("the exchange parameter is set and more than %d queue targets were prepared: restrict the target selection to at most %d queues, or use the Publish to Exchange action instead", maxQueueTargetsWithExchange, maxQueueTargetsWithExchange)
+		return fmt.Errorf("the exchange parameter is set and more than %d queue targets were prepared: restrict the target selection to at most %d queues, or use \"Publish total messages to exchange\" or \"Publish messages to exchange per second\" instead", maxQueueTargetsWithExchange, maxQueueTargetsWithExchange)
 	}
 	return nil
 }

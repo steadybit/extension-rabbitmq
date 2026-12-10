@@ -71,7 +71,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", rabbitNodeTargetId),
 		Label:       "Check nodes",
-		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use Check queue backlog instead.",
+		Description: "Monitor RabbitMQ node-level events (node going down, alarms raised) during an experiment. For queue-level monitoring, use \"Check queue backlog\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon), // reuse your icon
 		Technology:  new("RabbitMQ"),
@@ -82,7 +82,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			TargetType: rabbitNodeTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By node name",
+					Label:       "Node name",
 					Description: new("Find nodes by name"),
 					Query:       `rabbitmq.node.name=""`,
 				},
@@ -110,7 +110,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "changeCheckMode",
 				Label:        "Change check mode",
-				Description:  new("How expected changes are evaluated. 'All the time': every poll must detect it. 'At least once': observed once during the duration."),
+				Description:  new("How expected changes are evaluated. \"All the time\": every poll must detect it. \"At least once\": observed once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -122,7 +122,7 @@ func (a *CheckNodesAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -295,12 +295,12 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 		case stateCheckModeAllTheTime:
 			for _, c := range changeKeys {
 				if !slices.Contains(state.ExpectedChanges, c) {
-					recordDeviation(fmt.Sprintf("Nodes got an unexpected change '%s' whereas '%v' is expected.", c, state.ExpectedChanges))
+					recordDeviation(fmt.Sprintf("Nodes got an unexpected change \"%s\" whereas \"%v\" is expected.", c, state.ExpectedChanges))
 				}
 			}
 			if completed && checkErr == nil && len(changeKeys) == 0 {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v'", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes \"%v\"", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
@@ -312,7 +312,7 @@ func checkNodesStatus(ctx context.Context, state *CheckNodesState) (*action_kit_
 			}
 			if completed && !state.StateCheckOnce {
 				checkErr = new(action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Nodes didn't get the expected changes '%v' at least once", state.ExpectedChanges),
+					Title:  fmt.Sprintf("Nodes didn't get the expected changes \"%v\" at least once", state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
