@@ -29,7 +29,7 @@ func (a *publishExchangeFixedAmountAction) Describe() action_kit_api.ActionDescr
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_rabbitmq.exchange.publish-fixed-amount",
 		Label:       "Publish to exchange (# of messages)",
-		Description: "Publish a fixed total number of messages to an exchange, distributed evenly across the duration. Delivery is determined by the exchange type and its bindings; unroutable messages count as failures. For rate-based publishing, use Publish to exchange (messages / s) instead.",
+		Description: "Publish a fixed total number of messages to an exchange, distributed evenly across the duration. Delivery is determined by the exchange type and its bindings; unroutable messages count as failures. For rate-based publishing, use \"Publish to exchange (messages / s)\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        extutil.Ptr(rabbitMQIcon),
 		TargetSelection: extutil.Ptr(action_kit_api.TargetSelection{

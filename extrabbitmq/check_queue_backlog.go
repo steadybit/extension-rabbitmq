@@ -55,7 +55,7 @@ func (a *QueueBacklogCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-backlog", rabbitQueueTargetId),
 		Label:       "Check queue backlog",
-		Description: "Monitor the total message count (backlog) in a RabbitMQ queue and fail the experiment if it exceeds a threshold. For node-level monitoring (downtime, alarms), use Check nodes instead.",
+		Description: "Monitor the total message count (backlog) in a RabbitMQ queue and fail the experiment if it exceeds a threshold. For node-level monitoring (downtime, alarms), use \"Check nodes\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(rabbitMQIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
