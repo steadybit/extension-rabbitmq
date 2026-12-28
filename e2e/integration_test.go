@@ -145,12 +145,19 @@ func helmInstallRabbitMQ(minikube *e2e.Minikube) error {
 		return fmt.Errorf("failed to install rabbitmq chart: %s: %s", err, string(out))
 	}
 
-	// Optionally wait for management to be ready by probing the service DNS from within the cluster,
-	// but the Helm --wait is typically enough for the statefulset and service readiness.
 	_ = os.Setenv("RABBITMQ_SERVICE", "my-rabbitmq.default.svc.cluster.local")
 	// Create vhost and queue via management API from inside the pod
 	if err := ensureRabbitMQTopology(minikube); err != nil {
 		return fmt.Errorf("failed to create vhost/queue: %w", err)
+	}
+	// The management API answers on localhost before the pod is ready, and helm --wait has returned
+	// before that as well. Until the pod is ready the service has no endpoints, so the extension
+	// gets "connection refused" and the first discovery call fails.
+	if out, err := exec.Command( //NOSONAR go:S4036
+		"kubectl", "--context", minikube.Profile, "-n", rabbitNamespace,
+		"wait", "--for=condition=Ready", "pod/"+rabbitPod, "--timeout=5m",
+	).CombinedOutput(); err != nil {
+		return fmt.Errorf("rabbitmq pod did not become ready: %s: %s", err, out)
 	}
 	return nil
 }
