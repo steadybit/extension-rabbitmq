@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.1.16
+    created: "2026-12-28T16:23:33.611703496Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit rabbitmq extension Helm chart for Kubernetes.
+    digest: 1d7c9fd702ade6c5e9eb49e5613d693fe3534e4ff6075a8b85ef14b71c03f758
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-rabbitmq
+    sources:
+    - https://github.com/steadybit/extension-rabbitmq
+    urls:
+    - https://github.com/steadybit/extension-rabbitmq/releases/download/steadybit-extension-rabbitmq-1.0.53/steadybit-extension-rabbitmq-1.0.53.tgz
+    version: 1.0.53
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.1.16
     created: "2026-12-28T06:25:57.252648729Z"
     dependencies:
     - name: extensionlib
@@ -1520,4 +1546,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-rabbitmq/releases/download/steadybit-extension-rabbitmq-0.0.2/steadybit-extension-rabbitmq-0.0.2.tgz
     version: 0.0.2
-generated: "2026-12-28T06:25:57.252844724Z"
+generated: "2026-12-28T16:23:33.611884697Z"
